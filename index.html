@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长征 · 一条走了两年的路 | 纪念中国工农红军长征胜利九十周年</title>
+<meta name="description" content="纪念中国工农红军长征胜利90周年科普长页：按真实地理路线，读懂长征的行程、代价与它为什么走得完。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C13420'/%3E%3Ctext x='16' y='24' font-size='21' font-family='serif' text-anchor='middle' fill='%23E9E3D3'%3E%E9%95%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+:root{
+  --ink:#0B1113;
+  --ink-2:#101A1D;
+  --ink-3:#182528;
+  --paper:#E9E3D3;
+  --paper-dim:#B9B09C;
+  --mist:#7E9296;
+  --red:#C13420;
+  --red-2:#DD5A3C;
+  --gold:#C6A45E;
+  --line:rgba(233,227,211,.13);
+  --line-2:rgba(233,227,211,.26);
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --pad:26px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:#070B0C;color:var(--paper);
+  font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.9;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+h1,h2,h3,h4,p,ul,ol,blockquote,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+
+/* ---------- 质感层 ---------- */
+.grain{
+  position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:90;transition:width .1s linear}
+
+/* ---------- 画幅 ---------- */
+.stage{
+  position:relative;max-width:520px;margin:0 auto;background:var(--ink);
+  box-shadow:0 0 0 1px rgba(233,227,211,.06);
+  overflow-x:clip;
+}
+.desk-note{display:none}
+
+@media (min-width:900px){
+  body{background:
+    radial-gradient(120% 80% at 50% 0%,#0D1517 0%,#05090A 70%) fixed;}
+  .stage{box-shadow:0 0 140px rgba(0,0,0,.9),0 0 0 1px rgba(233,227,211,.08)}
+}
+@media (min-width:1180px){
+  .desk-note{
+    display:block;position:fixed;top:50%;transform:translateY(-50%);
+    writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.5em;
+    color:rgba(233,227,211,.16);font-size:12px;line-height:2.6;z-index:20;
+  }
+  .desk-note.l{left:calc(50% - 300px)}
+  .desk-note.r{right:calc(50% - 300px)}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:space-between;padding:34px var(--pad) 26px;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:46%;
+  background:radial-gradient(120% 100% at 50% 110%,rgba(193,52,32,.13) 0%,rgba(193,52,32,0) 62%);
+  pointer-events:none;
+}
+.hero-top{position:relative;z-index:3}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;
+  color:var(--paper-dim);font-weight:400;margin-bottom:26px;
+}
+.eyebrow i{display:block;width:20px;height:1px;background:var(--red-2);flex:none}
+.hero h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(56px,17vw,88px);
+  line-height:1.06;letter-spacing:.14em;margin-left:-.06em;
+}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(18px);
+  animation:rise .9s cubic-bezier(.22,.61,.36,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.14s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-sub{
+  margin-top:18px;font-size:13.5px;letter-spacing:.06em;color:var(--paper-dim);
+  opacity:0;animation:rise .9s .42s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.hero-line{
+  margin-top:16px;max-width:19em;font-family:var(--serif);font-size:16px;line-height:2;
+  color:rgba(233,227,211,.82);opacity:0;
+  animation:rise .9s .6s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.hero-line b{color:var(--red-2);font-weight:600}
+
+.hero-map{
+  position:relative;z-index:2;flex:1 1 auto;min-height:250px;
+  display:flex;align-items:center;justify-content:center;
+  margin:6px calc(var(--pad) * -0.4) 0;
+}
+.hero-map svg{width:100%;height:100%;max-height:44vh;display:block;overflow:visible}
+
+.cue{
+  position:relative;z-index:3;display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.22em;color:var(--mist);padding-top:10px;
+}
+.cue .bar{position:relative;width:1px;height:34px;background:var(--line);overflow:hidden}
+.cue .bar::after{
+  content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;
+  background:linear-gradient(to bottom,rgba(221,90,60,0),var(--red-2));
+  animation:cue 2.4s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes cue{0%{top:-34px}60%{top:34px}100%{top:34px}}
+
+/* 地图元素 */
+.contour{fill:none;stroke:var(--paper);stroke-width:1;opacity:.055}
+.river{fill:none;stroke:#5C7F86;stroke-width:1.1;opacity:.5}
+.river-label{fill:#6E8F95;font-size:8.5px;letter-spacing:.18em;font-family:var(--sans);opacity:.75}
+.route-base{fill:none;stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:2 5}
+.route-hero{
+  fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 7s cubic-bezier(.33,.02,.2,1) 1.15s forwards;
+  filter:drop-shadow(0 0 6px rgba(193,52,32,.55));
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node-dot{fill:var(--paper);opacity:.5}
+.node-ring{fill:none;stroke:var(--paper);stroke-width:1;opacity:.35}
+.map-label{
+  fill:var(--paper);font-size:10.5px;letter-spacing:.14em;font-family:var(--sans);
+  opacity:0;animation:rise .8s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.map-label.red{fill:var(--red-2)}
+.map-year{fill:var(--paper-dim);font-size:9px;letter-spacing:.2em;font-family:var(--serif);opacity:0;animation:rise .8s forwards}
+.map-legend{fill:var(--paper-dim);font-size:9.5px;letter-spacing:.12em;font-family:var(--sans);opacity:0;animation:rise 1s .5s forwards}
+
+/* ---------- 通用版式 ---------- */
+.wrap{padding:0 var(--pad)}
+.sec{padding:76px 0 0}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.sec-head i{display:block;width:26px;height:1px;background:var(--red);flex:none}
+.sec-head h2{
+  font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.08em;line-height:1.5;
+}
+.lead{
+  font-family:var(--serif);font-size:16.5px;line-height:2.05;color:rgba(233,227,211,.9);
+  letter-spacing:.02em;
+}
+.lead + .lead{margin-top:16px}
+.body{color:rgba(233,227,211,.72);font-size:14.5px;line-height:2}
+.small{font-size:13.2px;letter-spacing:.06em;color:var(--mist);line-height:1.9}
+
+/* ---------- 01 账 ---------- */
+.ledger{margin-top:38px;border-top:1px solid var(--line)}
+.ledger li{
+  display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:baseline;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.ledger .fig{
+  font-family:var(--serif);font-weight:600;color:var(--paper);line-height:1.1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.ledger .fig b{font-size:clamp(34px,9.4vw,42px);font-weight:600}
+.ledger .fig span{font-size:12px;font-weight:400;color:var(--paper-dim);margin-left:4px;letter-spacing:.05em}
+.ledger .cap{font-size:14px;color:rgba(233,227,211,.88);letter-spacing:.03em}
+.ledger .note{font-size:13.5px;color:var(--mist);line-height:1.8;margin-top:6px;letter-spacing:.02em}
+.foot-note{margin-top:20px;font-size:13px;color:var(--mist);letter-spacing:.02em;line-height:1.9}
+
+/* ---------- 02 路线 ---------- */
+.journey{padding-top:76px}
+.map-panel{
+  position:sticky;top:0;z-index:6;background:linear-gradient(to bottom,var(--ink) 82%,rgba(11,17,19,.94));
+  padding:12px 0 6px;
+}
+.map-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:0 var(--pad) 6px;
+}
+.map-head .t{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--red-2)}
+.map-head .p{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--paper-dim)}
+#journeyMap{display:block;width:100%;height:34vh;min-height:230px;max-height:320px}
+.map-foot{
+  display:flex;justify-content:space-between;padding:2px var(--pad) 0;
+  font-size:10px;letter-spacing:.14em;color:rgba(126,146,150,.8);
+}
+.journey-map .contour{opacity:.04}
+.journey-map .seg{fill:none;stroke:var(--line-2);stroke-width:1.6;stroke-linecap:round;transition:stroke .5s ease,opacity .5s ease}
+.journey-map .seg.on{stroke:var(--red);stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(193,52,32,.6))}
+.journey-map .nd{fill:var(--paper);opacity:.28;transition:opacity .4s}
+.journey-map .nd.done{opacity:.62}
+.journey-map .stop-ring{fill:var(--ink);stroke:var(--line-2);stroke-width:1.2;transition:stroke .4s,fill .4s}
+.journey-map .stop-txt{fill:var(--paper-dim);font-size:8px;font-family:var(--serif);letter-spacing:.05em}
+.journey-map .stop-g{cursor:pointer}
+.journey-map .stop-g.active .stop-ring{stroke:var(--red-2);fill:rgba(193,52,32,.22)}
+.journey-map .stop-g.active .stop-txt{fill:var(--paper)}
+
+.stops{margin-top:6px}
+.stop{
+  padding:26px 0 26px 20px;border-left:1px solid var(--line);position:relative;
+  transition:border-color .5s;
+}
+.stop::before{
+  content:"";position:absolute;left:-3.5px;top:33px;width:6px;height:6px;border-radius:50%;
+  background:var(--ink-3);box-shadow:0 0 0 1px var(--line-2);transition:background .4s,box-shadow .4s;
+}
+.stop.active{border-left-color:rgba(193,52,32,.7)}
+.stop.active::before{background:var(--red);box-shadow:0 0 0 1px rgba(193,52,32,.5),0 0 12px rgba(193,52,32,.6)}
+.stop-time{font-family:var(--serif);font-size:11.5px;letter-spacing:.18em;color:var(--red-2);margin-bottom:6px}
+.stop h3{
+  font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.04em;line-height:1.6;
+  margin-bottom:10px;
+}
+.stop p{font-size:14.5px;line-height:2;color:rgba(233,227,211,.76)}
+.stop p em{font-style:normal;color:var(--paper);border-bottom:1px solid rgba(193,52,32,.55)}
+.stop .fact{
+  margin-top:12px;font-size:13px;color:var(--mist);letter-spacing:.02em;line-height:1.9;
+  border-top:1px solid var(--line);padding-top:10px;
+}
+
+/* ---------- 03 点阵 ---------- */
+.dots{height:190vh;position:relative;margin-top:20px}
+.dots-inner{
+  position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:0 var(--pad);overflow:hidden;
+}
+.waffle{
+  display:grid;grid-template-columns:repeat(43,1fr);
+  gap:clamp(1.5px,.55vw,3px);margin:20px 0 0;
+}
+.waffle i{
+  display:block;aspect-ratio:1;border-radius:50%;
+  background:rgba(233,227,211,.07);transition:background .18s linear;
+}
+.waffle i.lit{background:#D5CCB8}
+.dots-fig{
+  display:flex;align-items:baseline;gap:8px;font-family:var(--serif);
+  font-variant-numeric:tabular-nums;
+}
+.dots-fig b{font-size:clamp(40px,12vw,54px);font-weight:600;color:var(--red-2);line-height:1;letter-spacing:-.01em}
+.dots-fig span{font-size:12px;color:var(--mist);letter-spacing:.14em}
+.dots-cap{margin-top:10px;font-size:14px;color:rgba(233,227,211,.82);letter-spacing:.02em;min-height:3.8em}
+.dots-cap strong{color:var(--paper);font-weight:500}
+@media (min-height:760px){ .waffle{margin-top:28px} }
+
+/* ---------- 04 精神 ---------- */
+.spirit{margin-top:34px;border-top:1px solid var(--line)}
+.spirit li{padding:24px 0;border-bottom:1px solid var(--line)}
+.spirit h4{
+  font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.06em;
+  display:flex;gap:12px;align-items:baseline;margin-bottom:8px;
+}
+.spirit h4 b{
+  font-family:var(--serif);font-size:11px;color:var(--red-2);font-weight:500;letter-spacing:.1em;
+  flex:none;
+}
+.spirit .quote{font-size:14px;line-height:2;color:rgba(233,227,211,.86)}
+.spirit .echo{
+  margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--mist);
+  padding-left:12px;border-left:1px solid rgba(193,52,32,.4);
+}
+.spirit .echo b{color:var(--paper-dim);font-weight:400}
+
+/* ---------- 05 九十年 ---------- */
+.today{padding-top:80px;padding-bottom:8px}
+.big90{
+  font-family:var(--serif);font-weight:700;font-size:clamp(120px,42vw,190px);line-height:.86;
+  letter-spacing:-.04em;color:transparent;
+  -webkit-text-stroke:1px rgba(233,227,211,.28);
+  position:relative;margin-left:-.04em;
+}
+.big90 em{
+  position:absolute;left:0;top:0;font-style:normal;-webkit-text-stroke:0;
+  color:rgba(193,52,32,.16);
+}
+.marks{margin:30px 0 0;border-top:1px solid var(--line)}
+.marks li{
+  display:grid;grid-template-columns:74px 1fr;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--line);align-items:baseline;
+}
+.marks .y{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--red-2);font-variant-numeric:tabular-nums}
+.marks .e{font-size:14px;color:rgba(233,227,211,.8);line-height:1.85}
+blockquote{
+  margin:48px 0 0;font-family:var(--serif);font-size:20px;line-height:1.9;letter-spacing:.06em;
+  color:var(--paper);
+}
+blockquote cite{display:block;margin-top:12px;font-family:var(--sans);font-size:10.5px;
+  letter-spacing:.16em;color:var(--mist);font-style:normal}
+
+/* ---------- 页脚 ---------- */
+.foot{padding:56px var(--pad) 40px;margin-top:34px;border-top:1px solid var(--line)}
+.foot h5{
+  font-family:var(--serif);font-size:11px;letter-spacing:.24em;color:var(--paper-dim);
+  font-weight:500;margin-bottom:12px;
+}
+.foot p{font-size:12.5px;line-height:2;color:var(--mist);letter-spacing:.02em}
+.foot p + h5{margin-top:22px}
+.sign{
+  display:flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--serif);
+  font-size:12px;letter-spacing:.18em;color:rgba(233,227,211,.55);
+}
+.sign i{display:block;width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .route-hero{stroke-dashoffset:0}
+  .hero .mover,.hero .halo{display:none}
+  .map-label,.map-year,.hero h1 span,.hero-sub,.hero-line{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<p class="desk-note l" aria-hidden="true">一九三四 — 一九三六</p>
+<p class="desk-note r" aria-hidden="true">二万五千里</p>
+
+<main class="stage">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-top">
+      <p class="eyebrow"><i></i>1934.10 — 1936.10 ｜ 中国工农红军</p>
+      <h1><span>长</span><span>征</span></h1>
+      <p class="hero-sub">纪念中国工农红军长征胜利九十周年</p>
+      <p class="hero-line">两年，四支队伍，六万五千里。<br>一条从中国东南走到西北的路，<b>用脚画在地图上</b>。</p>
+    </div>
+
+    <div class="hero-map" id="heroMap" role="img" aria-label="中央红军长征路线示意图：1934年10月自江西于都出发，1935年10月到达陕北吴起镇"></div>
+
+    <p class="cue"><span class="bar"></span>向下滑动 · 沿这条路线读</p>
+  </section>
+
+  <!-- ================= 01 ================= -->
+  <section class="sec wrap" id="ledger">
+    <div class="sec-head"><i></i><h2>先说清这条路有多长</h2></div>
+    <p class="lead">1934 年 10 月，中央红军从江西于都出发时，没有人知道要走多远、要走多久。部队只知道要突围，要活下去。</p>
+    <p class="lead">两年后，四支红军队伍先后到达陕甘，长征结束。人们回头把这段行程量了一遍，才得到下面这组数字。</p>
+
+    <ul class="ledger">
+      <li>
+        <p class="fig"><b>6.5</b><span>万余里</span></p>
+        <div>
+          <p class="cap">四支红军长征的总行程</p>
+          <p class="note">常说的"二万五千里"指中央红军一支的行程；四支红军合计约 3.2 万公里，相当于绕地球赤道的五分之四</p>
+        </div>
+      </li>
+      <li>
+        <p class="fig"><b>15</b><span>个</span></p>
+        <div>
+          <p class="cap">先后经过的省级行政区</p>
+          <p class="note">中央红军一支，纵横 11 个省</p>
+        </div>
+      </li>
+      <li>
+        <p class="fig"><b>600</b><span>余次</span></p>
+        <div>
+          <p class="cap">战役战斗</p>
+          <p class="note">平均下来，几乎每天都要打一仗</p>
+        </div>
+      </li>
+      <li>
+        <p class="fig"><b>近百</b><span>条</span></p>
+        <div>
+          <p class="cap">跨越的江河</p>
+          <p class="note">金沙江、大渡河、乌江、赤水河……都在这份名单里</p>
+        </div>
+      </li>
+      <li>
+        <p class="fig"><b>40</b><span>余座</span></p>
+        <div>
+          <p class="cap">攀越的高山险峰</p>
+          <p class="note">其中海拔 4000 米以上的雪山有 20 余座</p>
+        </div>
+      </li>
+      <li>
+        <p class="fig"><b>70</b><span>多次</span></p>
+        <div>
+          <p class="cap">召开的重要会议</p>
+          <p class="note">在行军途中决定方向、纠正错误</p>
+        </div>
+      </li>
+    </ul>
+    <p class="foot-note">数据口径：中共中央党史和文献研究院、国防部网《伟大史诗——数说长征》。不同文献对"省"的统计方式略有差异，此处按官方通稿口径。</p>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section class="journey" id="journey">
+    <div class="wrap sec-head"><i></i><h2>七个决定性的时刻</h2></div>
+    <div class="wrap">
+      <p class="lead">下面这张图按真实地理绘制，只标出七个节点。向下滚动时，地图会跟着你走——已经走过的路段亮起，还没走到的留在暗处。</p>
+    </div>
+
+    <div class="map-panel">
+      <div class="map-head"><span class="t" id="mapTime">1934.10</span><span class="p" id="mapPlace">于都 · 出发</span></div>
+      <div id="journeyMap" class="journey-map" role="img" aria-label="长征路线示意图，随阅读进度高亮当前路段"></div>
+      <div class="map-foot"><span>地图为示意，非精确测绘</span><span>点节点可跳转</span></div>
+    </div>
+
+    <div class="stops wrap">
+
+      <article class="stop" data-i="0">
+        <p class="stop-time">1934 年 10 月</p>
+        <h3>于都河 · 夜色里渡河</h3>
+        <p>中央红军主力 8.6 万余人从江西于都出发，开始战略转移。为了不暴露行踪，部队在夜里架起浮桥，渡过于都河。出发时，没有人告诉士兵终点在哪里。</p>
+        <p class="fact">出发地：江西于都（中央红军主力于 1934 年 10 月 10 日由瑞金等地出发）</p>
+      </article>
+
+      <article class="stop" data-i="1">
+        <p class="stop-time">1934 年 11 — 12 月</p>
+        <h3>湘江 · 最惨烈的一仗</h3>
+        <p>突围路上第四道封锁线横在湘江。红军在两岸与数十万国民党军血战数日，渡过了江，也付出了惨重代价：中央红军由出发时的 8.6 万余人，锐减到 <em>3 万余人</em>。</p>
+        <p class="fact">这一战之后，"红军还能不能走下去"成了一个真问题</p>
+      </article>
+
+      <article class="stop" data-i="2">
+        <p class="stop-time">1935 年 1 月</p>
+        <h3>遵义 · 一次改变方向的会议</h3>
+        <p>1935 年 1 月 15 日至 17 日，中共中央政治局在遵义召开扩大会议，纠正了军事上和组织上的"左"倾错误，事实上确立了毛泽东同志在党中央和红军的领导地位。此后的行军，从被动突围变成了主动机动。</p>
+        <p class="fact">长征途中最著名的一次会议，也是这支队伍最危险时的转折点</p>
+      </article>
+
+      <article class="stop" data-i="3">
+        <p class="stop-time">1935 年 1 — 3 月</p>
+        <h3>赤水 · 四次渡过同一条河</h3>
+        <p>在川黔滇边境，红军四次渡过赤水河，在数十万敌军的缝隙里来回穿插。同一条河谷走了四遍，把追兵拖散、拖乱，然后南渡乌江、逼近贵阳，再西进云南。</p>
+        <p class="fact">"四渡赤水"被称作长征中最见指挥艺术的一段行军</p>
+      </article>
+
+      <article class="stop" data-i="4">
+        <p class="stop-time">1935 年 5 月</p>
+        <h3>金沙江 · 大渡河 · 泸定桥</h3>
+        <p>5 月初，红军在皎平渡靠几条木船，七天七夜渡过金沙江，甩开了追兵。月底，先头部队在安顺场强渡大渡河；红四团一昼夜奔袭 <em>240 里</em>，22 名突击队员冒着弹雨，攀过泸定桥的 13 根铁索。</p>
+        <p class="fact">从金沙江到大渡河，中间几乎没有喘息的时间</p>
+      </article>
+
+      <article class="stop" data-i="5">
+        <p class="stop-time">1935 年 6 — 8 月</p>
+        <h3>雪山与草地</h3>
+        <p>6 月，红军翻越海拔 4000 多米的夹金山，空气稀薄，坐下休息就可能再也站不起来。8 月，又走进松潘草地——看上去是草，脚下是沼泽，一脚踩空就会陷下去。粮食吃完了，皮带、草根、树皮都成了食物。</p>
+        <p class="fact">这段路上没有敌人，对手是海拔、寒冷和饥饿</p>
+      </article>
+
+      <article class="stop" data-i="6">
+        <p class="stop-time">1935.10 ／ 1936.10</p>
+        <h3>吴起镇 · 会宁 · 将台堡</h3>
+        <p>1935 年 10 月 19 日，中央红军到达陕北吴起镇，行程二万五千里，纵横 11 个省。1936 年 10 月 9 日，红一、红四方面军在甘肃会宁会师；10 月 22 日，红一、红二方面军在将台堡会师。</p>
+        <p>至此，三大主力红军会师，长征胜利结束。</p>
+        <p class="fact">全程共完成 6 次重要会师，将台堡是最后一次</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section class="dots" id="dots">
+    <div class="dots-inner wrap">
+      <div class="sec-head"><i></i><h2>一个点，一百个人</h2></div>
+      <p class="small" style="margin-bottom:2px">出发时，这个方阵有 860 个点亮着。</p>
+      <div class="waffle" id="waffle" aria-hidden="true"></div>
+      <div style="margin-top:18px">
+        <p class="dots-fig"><b id="dotNum">86,000</b><span>人</span></p>
+        <p class="dots-cap" id="dotCap">1934 年 10 月，中央红军主力 8.6 万余人从于都出发。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section class="sec wrap" id="spirit">
+    <div class="sec-head"><i></i><h2>为什么走得完</h2></div>
+    <p class="lead">把这七个节点连起来看，问题会自然出现：一支不断减员、被围追堵截、翻过雪山又走进草地的队伍，为什么没有散？</p>
+    <p class="lead">官方对长征精神的概括有五句话。它们不是抽象的口号——每一句，都能在上面某一段路上找到对应的事。</p>
+
+    <ol class="spirit">
+      <li>
+        <h4><b>一</b>理想与信念</h4>
+        <p class="quote">把全国人民和中华民族的根本利益看得高于一切，坚定革命的理想和信念，坚信正义事业必然胜利。</p>
+        <p class="echo">对应到路上：<b>湘江之后只剩三万余人，队伍的方向没有变。</b></p>
+      </li>
+      <li>
+        <h4><b>二</b>不怕牺牲</h4>
+        <p class="quote">为了救国救民，不怕任何艰难险阻，不惜付出一切牺牲。</p>
+        <p class="echo">对应到路上：<b>泸定桥上那 13 根铁索，是 22 个人先爬过去的。</b></p>
+      </li>
+      <li>
+        <h4><b>三</b>实事求是</h4>
+        <p class="quote">坚持独立自主、实事求是，一切从实际出发。</p>
+        <p class="echo">对应到路上：<b>遵义会议做的第一件事，是不再照搬教条。</b></p>
+      </li>
+      <li>
+        <h4><b>四</b>顾全大局</h4>
+        <p class="quote">顾全大局、严守纪律、紧密团结。</p>
+        <p class="echo">对应到路上：<b>四渡赤水，几万人在几十万敌军之间同时转向。</b></p>
+      </li>
+      <li>
+        <h4><b>五</b>依靠人民</h4>
+        <p class="quote">紧紧依靠人民群众，同人民群众生死相依、患难与共、艰苦奋斗。</p>
+        <p class="echo">对应到路上：<b>于都河上的浮桥，用的是百姓送来的门板和床板。</b></p>
+      </li>
+    </ol>
+    <p class="foot-note">五句话出自习近平《在纪念红军长征胜利 80 周年大会上的讲话》（2016 年 10 月 21 日）。</p>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section class="today wrap" id="today">
+    <p class="big90" aria-hidden="true">90<em style="transform:translate(5px,4px)">90</em></p>
+    <div class="sec-head" style="margin-top:22px"><i></i><h2>从 1936 到 2026</h2></div>
+    <p class="lead">1936 年 10 月，三大主力红军会师，长征胜利结束。到 2026 年 10 月，整整九十年。</p>
+
+    <ul class="marks">
+      <li><span class="y">1936</span><span class="e">红一、红二、红四方面军在会宁、将台堡会师，长征胜利结束</span></li>
+      <li><span class="y">1949</span><span class="e">中华人民共和国成立</span></li>
+      <li><span class="y">2016</span><span class="e">纪念红军长征胜利 80 周年大会在北京举行</span></li>
+      <li><span class="y">2026</span><span class="e">长征胜利 90 周年</span></li>
+    </ul>
+
+    <p class="lead" style="margin-top:30px">今天沿高速从于都到吴起，一天多就能到；当年，中央红军走了一整年。地图上那条线，是两条腿一米一米量出来的。</p>
+    <p class="body" style="margin-top:16px">纪念不是把历史供起来。是知道那条路为什么被走完，以及走完它的人，当年也不过是普通人。</p>
+
+    <blockquote>雄关漫道真如铁，而今迈步从头越。<cite>毛泽东《忆秦娥·娄山关》，1935 年 2 月</cite></blockquote>
+  </section>
+
+  <!-- ================= FOOT ================= -->
+  <footer class="foot">
+    <h5>资料与数据来源</h5>
+    <p>中共中央党史和文献研究院《红军北上和三军大会师》；《中国共产党的一百年》；共产党员网《遵义会议和红军长征的胜利》；中华人民共和国国防部网《伟大史诗——数说长征》（2026 年 10 月）；新华社相关报道。</p>
+    <h5>关于本页</h5>
+    <p>本页为"形势与政策"课程期末作业作品，选题为"纪念中国工农红军长征胜利 90 周年"，内容为公开史料的科普整理。路线图为示意，不作为测绘依据；各文献对省级行政区、江河数量的统计口径略有差异，本页采用官方通稿口径。</p>
+    <p class="sign"><i></i>长征 · 一九三四 — 一九三六</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 数据：真实经纬度 ================= */
+  var COS = Math.cos(30 * Math.PI / 180);
+
+  var NODES = [
+    { n: '于都',   lon: 115.42, lat: 25.95 },
+    { n: '湘江',   lon: 110.70, lat: 25.60 },
+    { n: '通道',   lon: 109.78, lat: 26.16 },
+    { n: '黎平',   lon: 109.14, lat: 26.23 },
+    { n: '遵义',   lon: 106.92, lat: 27.73 },
+    { n: '赤水',   lon: 105.85, lat: 28.35 },
+    { n: '皎平渡', lon: 102.42, lat: 26.42 },
+    { n: '安顺场', lon: 102.34, lat: 29.25 },
+    { n: '泸定桥', lon: 102.23, lat: 29.92 },
+    { n: '夹金山', lon: 102.75, lat: 30.90 },
+    { n: '草地',   lon: 102.63, lat: 32.60 },
+    { n: '腊子口', lon: 103.60, lat: 34.10 },
+    { n: '哈达铺', lon: 104.92, lat: 34.43 },
+    { n: '吴起镇', lon: 108.18, lat: 36.88 }
+  ];
+
+  var SEGS = [[0, 1], [1, 4], [4, 5], [5, 8], [8, 10], [10, 13]];
+
+  var STOPS = [
+    { time: '1934.10',           place: '于都 · 出发',        node: 0 },
+    { time: '1934.11 — 12',      place: '湘江',              node: 1 },
+    { time: '1935.01',           place: '遵义',              node: 4 },
+    { time: '1935.01 — 03',      place: '赤水',              node: 5 },
+    { time: '1935.05',           place: '金沙江 · 泸定桥',    node: 8 },
+    { time: '1935.06 — 08',      place: '雪山 · 草地',        node: 10 },
+    { time: '1935.10 ／ 1936.10', place: '吴起镇 · 会师',      node: 13 }
+  ];
+
+  var RIVERS = [
+    { name: '金沙江', pts: [[99.2, 28.4], [99.7, 27.0], [100.6, 26.4], [101.9, 26.25], [102.9, 26.6], [103.7, 27.3], [104.5, 28.3]], label: [101.3, 26.15] },
+    { name: '大渡河', pts: [[101.7, 32.4], [102.0, 31.2], [102.3, 29.9], [102.8, 28.9], [103.4, 27.9], [104.1, 27.0], [104.9, 26.3]], label: [103.5, 27.4] }
+  ];
+
+  /* ================= 投影 ================= */
+  function fitter(w, h, padX, padY) {
+    var pts = NODES.map(function (n) { return { x: n.lon * COS, y: -n.lat }; });
+    var xs = pts.map(function (p) { return p.x; });
+    var ys = pts.map(function (p) { return p.y; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var s = Math.min((w - 2 * padX) / (maxX - minX), (h - 2 * padY) / (maxY - minY));
+    var ox = (w - (maxX - minX) * s) / 2 - minX * s;
+    var oy = (h - (maxY - minY) * s) / 2 - minY * s;
+    return function (lon, lat) {
+      return { x: lon * COS * s + ox, y: -lat * s + oy };
+    };
+  }
+
+  function r1(n) { return Math.round(n * 10) / 10; }
+
+  function smoothPath(pts) {
+    if (!pts.length) return '';
+    var d = 'M' + r1(pts[0].x) + ',' + r1(pts[0].y);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i];
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var p3 = pts[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C' + r1(c1x) + ',' + r1(c1y) + ' ' + r1(c2x) + ',' + r1(c2y) + ' ' + r1(p2.x) + ',' + r1(p2.y);
+    }
+    return d;
+  }
+
+  function contours(W, H, count, opacityClass) {
+    var out = '';
+    for (var i = 0; i < count; i++) {
+      var y0 = 14 + i * (H / (count + 1));
+      var d = 'M-24,' + r1(y0);
+      for (var x = -24; x <= W + 24; x += 20) {
+        var y = y0 + Math.sin((x + i * 41) / 57) * 6.5 + Math.sin((x * 1.9 + i * 13) / 31) * 2.6;
+        d += ' L' + x + ',' + r1(y);
+      }
+      out += '<path class="' + opacityClass + '" d="' + d + '"/>';
+    }
+    return out;
+  }
+
+  /* ================= Hero 地图 ================= */
+  function buildHero() {
+    var box = document.getElementById('heroMap');
+    if (!box) return;
+    var W = 440, H = 430, P = fitter(W, H, 40, 36);
+    var all = NODES.map(function (n) { return P(n.lon, n.lat); });
+    var d = smoothPath(all);
+
+    var rivers = '';
+    RIVERS.forEach(function (rv) {
+      var pts = rv.pts.map(function (c) { return P(c[0], c[1]); });
+      rivers += '<path class="river" d="' + smoothPath(pts) + '"/>';
+      var lp = P(rv.label[0], rv.label[1]);
+      rivers += '<text class="river-label" x="' + r1(lp.x) + '" y="' + r1(lp.y) + '" text-anchor="middle">' + rv.name + '</text>';
+    });
+
+    var start = all[0], end = all[all.length - 1];
+
+    var svg = ''
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+      + contours(W, H, 15, 'contour')
+      + rivers
+      + '<path class="route-base" d="' + d + '"/>'
+      + '<path class="route-hero" id="heroRoute" pathLength="1" d="' + d + '"/>'
+      + '<circle class="halo" cx="' + r1(start.x) + '" cy="' + r1(start.y) + '" r="9" fill="none" stroke="#DD5A3C" stroke-width="1" opacity="0">'
+      +   '<animate attributeName="opacity" values="0;.55;0" dur="3.4s" begin="2.2s" repeatCount="indefinite"/>'
+      +   '<animate attributeName="r" values="6;16" dur="3.4s" begin="2.2s" repeatCount="indefinite"/>'
+      + '</circle>'
+      + '<circle class="mover" r="4.6" fill="#DD5A3C" opacity="0">'
+      +   '<animate attributeName="opacity" from="0" to="1" dur=".4s" begin="1.2s" fill="freeze"/>'
+      +   '<animateMotion dur="7s" begin="1.2s" fill="freeze"><mpath href="#heroRoute"/></animateMotion>'
+      + '</circle>'
+      + '<circle cx="' + r1(end.x) + '" cy="' + r1(end.y) + '" r="3.4" fill="#E9E3D3" opacity="0">'
+      +   '<animate attributeName="opacity" from="0" to=".9" dur=".5s" begin="8.2s" fill="freeze"/>'
+      + '</circle>'
+      + '<text class="map-label red" x="' + r1(start.x - 12) + '" y="' + r1(start.y - 8) + '" text-anchor="end" style="animation-delay:1.9s">于都 · 出发</text>'
+      + '<text class="map-label" x="' + r1(end.x + 12) + '" y="' + r1(end.y + 4) + '" text-anchor="start" style="animation-delay:8.4s">吴起镇 · 到达</text>'
+      + '<text class="map-year" x="' + r1(start.x - 12) + '" y="' + r1(start.y + 4) + '" text-anchor="end" style="animation-delay:2.1s">1934.10</text>'
+      + '<text class="map-year" x="' + r1(end.x + 12) + '" y="' + r1(end.y + 16) + '" text-anchor="start" style="animation-delay:8.6s">1935.10</text>'
+      + '<g transform="translate(' + (W - 42) + ',96)" text-anchor="end">'
+      +   '<line x1="0" y1="0" x2="-22" y2="0" stroke="#C13420" stroke-width="2"/>'
+      +   '<text class="map-legend" x="-30" y="3.4">中央红军主力 · 1934—1935</text>'
+      + '</g>'
+      + '</svg>';
+
+    box.innerHTML = svg;
+  }
+
+  /* ================= 路线地图（随滚动推进） ================= */
+  function buildJourney() {
+    var box = document.getElementById('journeyMap');
+    if (!box) return;
+    var W = 440, H = 300, P = fitter(W, H, 58, 30);
+    var proj = NODES.map(function (n) { return P(n.lon, n.lat); });
+
+    var s = contours(W, H, 9, 'contour');
+    s += '<path d="' + smoothPath(proj) + '" fill="none" stroke="rgba(233,227,211,.11)" stroke-width="1" stroke-dasharray="2 5"/>';
+
+    SEGS.forEach(function (sg, i) {
+      var sub = proj.slice(sg[0], sg[1] + 1);
+      s += '<path class="seg" data-seg="' + i + '" d="' + smoothPath(sub) + '"/>';
+    });
+
+    proj.forEach(function (p, i) {
+      s += '<circle class="nd" data-nd="' + i + '" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="2.2"/>';
+    });
+
+    STOPS.forEach(function (st, i) {
+      var p = proj[st.node];
+      s += '<g class="stop-g" data-stop="' + i + '" tabindex="0" role="button" aria-label="跳到第 ' + (i + 1) + ' 个节点：' + st.place + '">'
+        + '<circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="16" fill="transparent"/>'
+        + '<circle class="stop-ring" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="8.5"/>'
+        + '<text class="stop-txt" x="' + r1(p.x) + '" y="' + r1(p.y + 3) + '" text-anchor="middle">' + (i + 1) + '</text>'
+        + '</g>';
+    });
+
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + s + '</svg>';
+  }
+
+  /* ================= 节点联动 ================= */
+  var arts = [], markers = [], segEls = [], ndEls = [];
+  var mapTime, mapPlace, current = -1;
+
+  function setStop(i) {
+    if (i === current) return;
+    current = i;
+    var st = STOPS[i];
+    if (st) {
+      mapTime.textContent = st.time;
+      mapPlace.textContent = st.place;
+      segEls.forEach(function (el) {
+        el.classList.toggle('on', Number(el.getAttribute('data-seg')) < i);
+      });
+      ndEls.forEach(function (el) {
+        el.classList.toggle('done', Number(el.getAttribute('data-nd')) <= st.node);
+      });
+      markers.forEach(function (g, k) { g.classList.toggle('active', k === i); });
+    }
+    arts.forEach(function (a, k) { a.classList.toggle('active', k === i); });
+  }
+
+  function bindJourney() {
+    arts = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+    markers = Array.prototype.slice.call(document.querySelectorAll('.stop-g'));
+    segEls = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+    ndEls = Array.prototype.slice.call(document.querySelectorAll('.nd'));
+    mapTime = document.getElementById('mapTime');
+    mapPlace = document.getElementById('mapPlace');
+    if (!arts.length) return;
+
+    markers.forEach(function (g) {
+      var idx = Number(g.getAttribute('data-stop'));
+      function go() {
+        var el = arts[idx];
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setStop(Number(en.target.getAttribute('data-i')));
+        });
+      }, { rootMargin: '-42% 0px -50% 0px', threshold: 0 });
+      arts.forEach(function (a) { io.observe(a); });
+      setStop(0);
+    } else {
+      setStop(0);
+    }
+  }
+
+  /* ================= 点阵：一人一百 ================= */
+  var TOTAL = 860, SURVIVE = 70, XIANG = 300;
+  var waffle, dotNum, dotCap, dotSection, dotsArr = [];
+  var lastLit = -1, lastState = -1;
+
+  function buildDots() {
+    waffle = document.getElementById('waffle');
+    dotNum = document.getElementById('dotNum');
+    dotCap = document.getElementById('dotCap');
+    dotSection = document.getElementById('dots');
+    if (!waffle) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < TOTAL; i++) {
+      var d = document.createElement('i');
+      d.className = 'lit';
+      frag.appendChild(d);
+      dotsArr.push(d);
+    }
+    waffle.appendChild(frag);
+    lastLit = TOTAL;
+  }
+
+  function updateDots() {
+    if (!dotSection) return;
+    var rect = dotSection.getBoundingClientRect();
+    var span = rect.height - window.innerHeight;
+    var p = span > 0 ? (-rect.top) / span : 0;
+    p = Math.max(0, Math.min(1, p));
+
+    var P1 = 0.62, lit;
+    if (p <= P1) { lit = 860 + (XIANG - 860) * (p / P1); }
+    else { lit = XIANG + (SURVIVE - XIANG) * ((p - P1) / (1 - P1)); }
+    lit = Math.max(SURVIVE, Math.min(860, Math.round(lit)));
+
+    if (lit !== lastLit) {
+      if (lit < lastLit) {
+        for (var a = lit; a < lastLit; a++) dotsArr[a].className = '';
+      } else {
+        for (var b = Math.max(0, lastLit); b < lit; b++) dotsArr[b].className = 'lit';
+      }
+      dotNum.textContent = (lit * 100).toLocaleString('en-US');
+      lastLit = lit;
+    }
+
+    var st = p < 0.2 ? 0 : (p < 0.74 ? 1 : 2);
+    if (st !== lastState) {
+      lastState = st;
+      dotCap.innerHTML = [
+        '1934 年 10 月，中央红军主力 8.6 万余人从于都出发。',
+        '1934 年 12 月，湘江战役之后，只剩 <strong>3 万余人</strong>。',
+        '1935 年 10 月，到达陕北吴起镇时，<strong>7,000 余人</strong>。'
+      ][st];
+    }
+  }
+
+  /* ================= 进度条 & 滚动 ================= */
+  var prog = document.getElementById('prog');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      updateDots();
+      ticking = false;
+    });
+  }
+
+  /* ================= 启动 ================= */
+  buildHero();
+  buildJourney();
+  bindJourney();
+  buildDots();
+  updateDots();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { updateDots(); }, { passive: true });
+})();
+</script>
+</body>
+</html>
